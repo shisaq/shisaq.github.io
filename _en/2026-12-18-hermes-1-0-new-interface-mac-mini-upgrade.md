@@ -207,5 +207,5 @@ I'm Pixel Li. I hope this was helpful.
 
 Blog edition additions: these posts too.
 
-- [My Mac mini stays on 24 hours a day and does these things for me every day](/2026/11/24/我家-Mac-mini-24-小时不关机，每天替我干这几件事/)
-- [Mac mini home server: build a workbench with one sentence, the project is open source](/2026/10/31/Mac-mini-家庭服务器-一句话搭好一个工作台，项目已开源/)
+- [My Mac mini stays on 24 hours a day and does these things for me every day](/en/2026/11/24/mac-mini-24-7-home-server/)
+- [Mac mini home server: build a workbench with one sentence, the project is open source](/en/2026/10/31/mac-mini-home-server-workbench-open-source/)

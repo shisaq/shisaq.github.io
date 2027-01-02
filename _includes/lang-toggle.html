@@ -1,5 +1,5 @@
 {% comment %}
-    右上角中英切换。有译本跳到对应文章，没有就跳到另一种语言的首页；
+    右上角中英切换。有译本跳到对应文章，没有就跳到另一种语言的文章列表；
     About 这类 multilingual 页面用 ?lang= 切换（见 footer.html）。lang_pair 来自 lang-pair.html。
 {% endcomment %}
 {% if page.multilingual %}
@@ -7,9 +7,9 @@
 {% elsif lang_pair %}
     {% assign lang_target = lang_pair.url | prepend: site.baseurl %}
 {% elsif page.lang == 'en' %}
-    {% assign lang_target = site.baseurl | append: '/' %}
+    {% assign lang_target = site.baseurl | append: '/blog/' %}
 {% else %}
-    {% assign lang_target = site.baseurl | append: '/en/' %}
+    {% assign lang_target = site.baseurl | append: '/en/blog/' %}
 {% endif %}
 <li class="lang-toggle-item">
     <a class="lang-toggle{% if page.lang == 'en' %} is-en{% endif %}" href="{{ lang_target }}"

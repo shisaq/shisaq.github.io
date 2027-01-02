@@ -17,7 +17,9 @@
     {% assign seo_author = site.title %}
 {% endif %}
 
-{% if page.title == nil or page.title == site.en-author %}
+{% if page.seo_title %}
+    {% assign seo_title = page.seo_title %}
+{% elsif page.title == nil or page.title == site.en-author %}
     {% if is_en %}{% capture seo_title %}{{ site.en-author }} | {{ site.en-tagline }}{% endcapture %}
     {% else %}{% assign seo_title = site.SEOTitle %}{% endif %}
 {% else %}
@@ -46,6 +48,8 @@
         {% assign seo_image = first_img | prepend: site.url %}
     {% endif %}
 {% endif %}
+
+{% if page.share_img %}{% assign seo_image = page.share_img | prepend: site.url %}{% endif %}
 
 {% assign seo_url = page.url | replace: 'index.html', '' | prepend: site.baseurl | prepend: site.url %}
 

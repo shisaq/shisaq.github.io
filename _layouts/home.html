@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+{% comment %}
+  首页（中英文共用）。作品在 _data/works.yml，文案和入口在 _data/home.yml，这里只管怎么排。
+{% endcomment %}
+{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% endif %}
+{% if en %}{% assign t = site.data.home.en %}{% assign posts = site.en | sort: "date" | reverse %}{% else %}{% assign t = site.data.home.zh %}{% assign posts = site.posts %}{% endif %}
+{% assign zhn = site.posts.size %}{% assign enn = site.en.size %}
+<html lang="{% if en %}en{% else %}zh-CN{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d405a">
+<meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+<meta name="google-adsense-account" content="ca-pub-1085659005199651">
+{% include seo.html %}
+<link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+<link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/">
+<link rel="alternate" hreflang="en" href="{{ site.url }}/en/">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+<link rel="alternate" type="application/rss+xml" title="{{ t.brand }}" href="{{ site.url }}{% if en %}/en{% endif %}/feed.xml">
+<link rel="manifest" href="/pwa/manifest.json">
+<link rel="shortcut icon" href="/img/favicon.ico">
+<style>{% include home/style.css %}</style>
+</head>
+<body class="{% if en %}en{% else %}zh{% endif %}">
+<a class="skip" href="#learn">{{ t.skip }}</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+{% comment %} 四个和弦的指法图，弦序 G C E A {% endcomment %}
+<defs>
+<g id="fb" fill="none" stroke="currentColor"><path d="M1 4.5h24" stroke-width="2.4"/><path d="M1 4v27M9 4v27M17 4v27M25 4v27M1 13h24M1 22h24M1 31h24" stroke-width="1" opacity=".55"/></g>
+<symbol id="c0" viewBox="-4 0 34 36"><use href="#fb"/><circle cx="25" cy="26.5" r="3.6"/></symbol>
+<symbol id="c1" viewBox="-4 0 34 36"><use href="#fb"/><circle cx="1" cy="17.5" r="3.6"/></symbol>
+<symbol id="c2" viewBox="-4 0 34 36"><use href="#fb"/><circle cx="1" cy="17.5" r="3.6"/><circle cx="17" cy="8.5" r="3.6"/></symbol>
+<symbol id="c3" viewBox="-4 0 34 36"><use href="#fb"/><circle cx="9" cy="17.5" r="3.6"/><circle cx="17" cy="8.5" r="3.6"/><circle cx="25" cy="17.5" r="3.6"/></symbol>
+<symbol id="go" viewBox="0 0 12 12"><path d="M3.5 2.5h6v6M9.2 2.8 2.6 9.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="lens" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.6 10.6 3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+<header class="stage" id="top">
+  <nav class="bar wrap">
+    <a class="brand" href="{% if en %}/en/{% else %}/{% endif %}">{{ t.brand }}</a>
+    <span class="bar-r">
+      {% for l in t.nav %}<a href="{{ l.u }}">{{ l.n }}</a>{% endfor %}
+      <button class="seek" type="button" data-find><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#lens"/></svg><span>{{ t.find }}</span><kbd>/</kbd></button>
+      <a class="lang" href="{{ t.other.u }}" hreflang="{{ t.other.lang }}" lang="{{ t.other.lang }}" aria-label="{{ t.other.label }}">{{ t.other.n }}</a>
+    </span>
+  </nav>
+  <div class="mine wrap" hidden></div>
+
+  <div class="pitch wrap">
+    <h1>{% for l in t.h1 %}<span>{{ l }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</h1>
+    <p class="sub">{{ t.sub }}{% if en %}{{ ' ' }}{% endif %}<br>{{ t.sub2 }}</p>
+    <div class="ctl">
+      <button class="play" type="button" data-play="{{ t.play }}" data-stop="{{ t.stop }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M5.5 3.2v13.6L17 10z"/><path class="i-stop" d="M5 5h10v10H5z"/></svg><span>{{ t.play }}</span></button>
+      <button class="snd" type="button" aria-pressed="false" aria-label="{{ t.sound_on }}" title="{{ t.sound_on }}" data-on="{{ t.sound_on }}" data-off="{{ t.sound_off }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor"/><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="w0" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button>
+    </div>
+  </div>
+
+  <div class="score" id="score">
+    <canvas class="strings" aria-hidden="true"></canvas>
+    <div class="wrap in">
+      <ul class="names" aria-hidden="true">{% for g in t.groups %}<li class="s{{ forloop.index0 }}" style="--s:{{ forloop.index0 }}">{{ g.mark | default: g.key }}</li>{% endfor %}</ul>
+      <img class="figure" src="/img/lili-figure.webp" width="560" height="574" alt="" decoding="async">
+      {% include home/score.html %}
+    </div>
+  </div>
+
+  {% assign w = notes | last %}{% include home/w.html %}
+  <a class="now wrap" href="{{ wu }}"{% if wx %} target="_blank" rel="noopener"{% endif %} data-newest="{{ t.newest }}">
+    <span class="now-pic s{{ si }}" data-mark="{{ t.groups[si].key }}">{% assign pic = w.thumb | default: w.img %}{% if pic %}<img src="/img/works/{{ pic }}" alt="" width="176" height="110">{% endif %}</span>
+    <span class="now-t"><small>{{ t.newest }}</small><b>{{ wn }}</b><i>{{ wl }}</i></span>
+    <span class="now-go">{{ t.open }}<svg aria-hidden="true"><use href="#go"/></svg></span>
+  </a>
+  <p class="sr" aria-live="polite" id="say"></p>
+</header>
+
+<main>
+  <p class="lead wrap">{{ t.lead | replace: "ENPOSTS", enn | replace: "POSTS", zhn }}</p>
+
+  {% for g in t.groups %}{% assign gi = forloop.index0 %}
+  <section class="grp s{{ gi }}" id="{{ g.id }}" aria-labelledby="h-{{ g.id }}">
+    <div class="line" data-s="{{ gi }}"><canvas aria-hidden="true"></canvas><div class="wrap"><span class="knob" aria-hidden="true">{{ g.key }}</span></div></div>
+    <div class="wrap">
+      <header class="grp-h"><h2 id="h-{{ g.id }}">{{ g.title }}</h2><p>{{ g.desc }}</p></header>
+      {% assign mine = "" | split: "" %}{% assign big = nil %}{% assign rows = "" | split: "" %}
+      {% for w in site.data.works %}{% if w.string == g.key %}{% if en and w.line_en == nil %}{% elsif w.big %}{% assign big = w %}{% elsif w.img %}{% assign mine = mine | push: w %}{% else %}{% assign rows = rows | push: w %}{% endif %}{% endif %}{% endfor %}
+
+      {% if big %}{% assign w = big %}{% include home/w.html %}
+      <article class="big">
+        {% if w.video %}
+        <div class="pic film" style="--r:1092/960"><img src="/img/works/{{ w.img }}" alt="{{ wn | escape }}" width="1092" height="960" loading="lazy" decoding="async"><button type="button" class="watch" data-video="{{ w.video }}" data-fallback="{{ wu }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3.2v13.6L17 10z"/></svg><span>{{ t.watch }}</span></button></div>
+        {% else %}
+        <a class="pic" style="--r:16/10" href="{{ wu }}" tabindex="-1" aria-hidden="true"{% if wx %} target="_blank" rel="noopener"{% endif %}><img src="/img/works/{{ w.img }}" alt="" width="1200" height="752" loading="lazy" decoding="async"></a>
+        {% endif %}
+        <div class="txt">
+          {% if wt %}<p class="tag">{{ wt }}</p>{% endif %}
+          <h3><a data-find-item href="{{ wu }}"{% if wx %} target="_blank" rel="noopener"{% endif %}>{{ wn }}<svg aria-hidden="true"><use href="#go"/></svg></a></h3>
+          <p class="say">{{ wl }}</p>
+          {% if wf %}<p class="fact">{{ wf }}</p>{% endif %}
+          {% if w.log %}<p class="log-t">{% if en %}{{ w.log_title_en }}{% else %}{{ w.log_title }}{% endif %}</p><ol class="log">{% for l in w.log %}<li><time>{{ l.d }}</time><span>{% if en %}{{ l.en }}{% else %}{{ l.t }}{% endif %}</span></li>{% endfor %}</ol>{% endif %}
+          {% if gi == 0 %}<ul class="quotes">{% for q in t.quotes %}<li><q>{{ q.t }}</q><a href="{{ q.u }}" target="_blank" rel="noopener">{{ t.quotes_from }}{% if en %}{{ ' ' }}{% endif %}{{ q.d | date: "%Y" }}</a></li>{% endfor %}</ul>{% if t.quotes_tr %}<p class="tr">{{ t.quotes_tr }}</p>{% endif %}{% endif %}
+        </div>
+      </article>
+      {% endif %}
+
+      {% if gi == 2 %}
+      <ul class="posts">
+        {% for p in posts limit: 4 %}<li><a href="{{ p.url }}"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%m-%d" }}</time><b>{{ p.title }}</b></a></li>{% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if mine.size > 0 %}
+      <div class="{% if gi == 3 %}wall{% else %}cards{% endif %}">
+        {% for w in mine %}{% include home/w.html %}
+        {% if w.qr %}
+        <article class="card qr" id="genlian">
+          <div class="pic"><img class="bg" src="/img/works/{{ w.img }}" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="code"><img src="/img/works/{{ w.qr }}" alt="{{ t.qr_note }}" width="430" height="430" loading="lazy" decoding="async"></span></div>
+          <h3><a data-find-item href="#genlian">{{ wn }}</a>{% if wt %}<small>{{ wt }}</small>{% endif %}</h3>
+          <p>{{ wl }}</p>
+          <p class="hint">{{ t.qr_note }} <button type="button" class="cp" data-copy="{{ w.name }}">{{ t.copy }}</button></p>
+        </article>
+        {% else %}
+        <a class="card" data-find-item href="{{ wu }}"{% if wx %} target="_blank" rel="noopener"{% endif %}>
+          <span class="pic"><img src="/img/works/{{ w.img }}" alt="" width="{% if gi == 3 %}640{% else %}1200{% endif %}" height="{% if gi == 3 %}400{% else %}750{% endif %}" loading="lazy" decoding="async"></span>
+          <span class="h3" role="heading" aria-level="3">{{ wn }}{% if wt %}<small>{{ wt }}</small>{% endif %}</span>
+          <span class="p">{% if gi == 3 %}{{ w.date | date: "%Y" }}{% else %}{{ wl }}{% endif %}</span>
+        </a>
+        {% endif %}{% endfor %}
+      </div>
+      {% endif %}
+
+      {% if rows.size > 0 %}
+      <ul class="rows">
+        {% for w in rows %}{% include home/w.html %}<li><a data-find-item href="{{ wu }}"{% if wx %} target="_blank" rel="noopener"{% endif %}><b>{{ wn }}</b><span>{{ wl }}</span><small>{% if wf %}{{ wf | replace: "ENPOSTS", enn | replace: "POSTS", zhn }}{% else %}{{ wt }}{% endif %}</small><svg aria-hidden="true"><use href="#go"/></svg></a></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <section class="hi" id="hi" aria-labelledby="h-hi">
+    <div class="wrap">
+      <div class="ring" aria-hidden="true"><img src="{{ site.sidebar-avatar }}" alt="" width="200" height="200" loading="lazy"></div>
+      <div class="hi-t">
+        <h2 id="h-hi">{{ t.hi.title }}</h2>
+        <p>{{ t.hi.body }}</p>
+        <p class="mail"><a class="btn" href="mailto:{{ site.data.home.mail }}?subject={{ t.hi.subject | url_encode | replace: '+', '%20' }}">{{ t.hi.mail }}</a><span>{{ site.data.home.mail }}<button type="button" class="cp" data-copy="{{ site.data.home.mail }}">{{ t.copy }}</button></span></p>
+        <p class="small">{{ t.hi.learn }}</p>
+      </div>
+      <div class="how"><h3>{{ t.hi.how_title }}</h3><ol>{% for h in t.hi.how %}<li>{{ h }}</li>{% endfor %}</ol></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2>{{ t.all }}</h2>
+    <div class="dir">
+      {% for l in site.data.home.links %}{% assign gi = forloop.index0 %}
+      <div class="s{{ gi }}"><h3>{{ t.groups[gi].title }}</h3><ul>
+        {% for i in l.items %}{% if en %}{% assign ln = i.en %}{% assign lu = i.ue | default: i.u %}{% else %}{% assign ln = i.n %}{% assign lu = i.u %}{% endif %}
+        {% if ln %}<li>{% if i.c %}<button type="button" class="cp as-link" data-copy="{{ i.c }}" data-find-item>{{ ln }}</button>{% else %}<a data-find-item href="{{ lu }}"{% if lu contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ ln }}</a>{% endif %}</li>{% endif %}{% endfor %}
+      </ul></div>
+      {% endfor %}
+    </div>
+    <p class="names2">{{ t.search_names }}</p>
+    <p class="bye"><b>{{ t.slogan }}</b><span>© {{ site.time | date: "%Y" }} {{ t.brand }}</span></p>
+  </div>
+</footer>
+
+<dialog class="find" id="find" aria-label="{{ t.find }}">
+  <form method="dialog" class="find-top"><svg aria-hidden="true"><use href="#lens"/></svg><input type="search" autocomplete="off" spellcheck="false" placeholder="{{ t.find_hint }}" aria-label="{{ t.find_hint }}"><button value="x" aria-label="{{ t.close }}"><span class="k">Esc</span><span class="m">{{ t.close }}</span></button></form>
+  <ul class="hits" role="listbox"></ul>
+  <div class="own">
+    <button type="button" class="own-add">＋ {{ t.mine_add }}</button>
+    <form class="own-form" hidden><input name="n" required maxlength="24" placeholder="{{ t.mine_name }}" aria-label="{{ t.mine_name }}"><input name="u" type="url" required placeholder="{{ t.mine_url }}" aria-label="{{ t.mine_url }}"><button>{{ t.mine_save }}</button><p>{{ t.mine_tip }}</p></form>
+  </div>
+</dialog>
+
+<script>
+var T={{ t | jsonify | replace: '</', '<\/' }};
+{% include home/script.js %}
+// 来过的人浏览器里有旧的缓存程序，让它自己换成新的
+if(navigator.serviceWorker&&navigator.serviceWorker.controller)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});
+</script>
+{% if site.cf_beacon_token and site.cf_beacon_token != '' %}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cf_beacon_token }}"}'></script>{% endif %}
+{% if site.ba_track_id %}<script>var _hmt=_hmt||[];addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='https://hm.baidu.com/hm.js?{{ site.ba_track_id }}';document.body.appendChild(s)});</script>{% endif %}
+</body>
+</html>

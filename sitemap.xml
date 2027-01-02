@@ -16,6 +16,18 @@ layout: null
     <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/en/"/>
   </url>
   <url>
+    <loc>{{ site.url }}/blog/</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/en/blog/"/>
+  </url>
+  <url>
+    <loc>{{ site.url }}/en/blog/</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/en/blog/"/>
+  </url>
+  <url>
     <loc>{{ site.url }}/about/</loc>
   </url>
   <url>

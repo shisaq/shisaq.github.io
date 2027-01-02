@@ -1,0 +1,166 @@
+# 首页上的文案和入口。中文在 zh，英文在 en，links 是页脚「所有入口」和搜索用的。
+# 句子里的 POSTS、ENPOSTS 会自动换成中文、英文文章的篇数。
+# 标题类文字（h1、brand、分组标题、hi.title）用的是裁剪过的字体，改了字以后跑一次：
+#   uv run scripts/work.py font
+
+zh:
+  brand: 李李
+  nav: [{ n: 博客, u: "/blog/" }, { n: 关于, u: "/about/" }, { n: 找我, u: "#hi" }]
+  other: { n: EN, u: "/en/", label: Switch to English, lang: en }
+  find: 找东西
+  find_hint: 找作品、文章、频道
+  find_none: 没找到。换个短一点的词试试？
+  find_posts: 文章
+  h1: [我先折腾明白，, 再陪你走第一步。]
+  sub: 我是李李，白天做视频，下班教琴、写歌、做软件。
+  sub2: 下面每个音，都是一件做完的东西。
+  play: 弹一遍
+  stop: 停
+  sound_on: 打开琴声
+  sound_off: 关掉琴声
+  newest: 最新
+  open: 打开
+  next_short: 下一个
+  next_label: 谱子末尾空着的那个音
+  end_title: 还差最后一个音
+  end_line: 点谱子末尾那个空圈，你来补上。
+  done_title: 补上了，这下完整了
+  done_line: 下一件东西，要不要一起做？
+  done_go: 找我聊聊
+  lead: >-
+    2015 年开始拍尤克里里视频，到现在 <a href="https://space.bilibili.com/35566393">270 多条</a>，在 B 站播放了 <b>400 多万次</b>，<b>近 10 万人</b>关注。博客从 2016 年写到今天，<a href="/blog/">POSTS 篇</a>。2026 年 11 月这一个月，<a href="https://poly.uulili.com/">译哥 Poly</a>、<a href="https://gezi.uulili.com/">格子谱</a>、<a href="#genlian">李李跟练</a>先后上线。
+  groups:
+    - { key: 学, id: learn, title: 跟着学, desc: 零基础也能跟上。卡住很正常，把速度放慢，再来一遍。 }
+    - { key: 用, id: use, title: 拿去用, desc: 做给自己和家里人用的，觉得顺手，就放出来了。 }
+    - { key: 看, id: read, title: 慢慢看, desc: 折腾的过程都写下来了，翻车的也写。 }
+    - { key: 听, id: listen, title: 听听看, desc: 有写给闺女的，有在家随手录的，还有一首拿 AI 做了 MV。 }
+  watch: 听我说英文
+  qr_note: 微信扫一扫，或者搜「李李跟练」
+  copy: 复制
+  copied: 复制好了
+  quotes_from: B 站观众，
+  quotes:
+    - { t: 连我这个笨蛋小白都看懂了！我虽然还是不太会，但是会好好练的！, d: "2020-01-05", u: "https://www.bilibili.com/video/BV184411Y72K/" }
+    - { t: 跟练一个星期，常用和弦转换终于不卡壳了, d: "2024-02-27", u: "https://www.bilibili.com/video/BV19J4m1W73P/" }
+    - { t: 我的尤克里里就是跟着你的视频从零练会的。, d: "2026-07-25", u: "https://www.bilibili.com/video/BV1fh3G6fEwc/" }
+  hi:
+    title: 下一个音，一起写？
+    body: 想做视频，想把 AI 用进手头的工作，或者有个小工具的想法一直没动手，都可以写信来。说说你想做什么、现在卡在哪一步就行。
+    how: [先弄清你卡在哪，再动手。, 做过一遍的写下来，下一个人自己就能看懂。, 能做成工具的，就做成工具。]
+    how_title: 我怎么干活
+    mail: 写信给我
+    subject: 从 uulili.com 来
+    learn: 学琴的问题，直接在 <a href="https://space.bilibili.com/35566393">B 站</a>视频下面留言。我在评论区已经聊了 3700 多条。
+  all: 所有入口
+  search_names: 抖音、小红书、视频号，都搜「优客李李」
+  slogan: 优客李李，给你的生活加点阳光。
+  mine: 只有这台设备看得见
+  mine_add: 加一个自己用的入口
+  mine_name: 名字
+  mine_url: 网址，https:// 开头
+  mine_save: 存下
+  mine_tip: 只存在这台设备的浏览器里，别放带密码的链接。
+  mine_del: 删掉
+  mine_ask: 要把这 {n} 个入口存到这台设备吗？
+  mine_yes: 存下
+  mine_no: 先不用
+  close: 关闭
+  skip: 跳到作品
+
+en:
+  brand: Pixel Li
+  nav: [{ n: Blog, u: "/en/blog/" }, { n: About, u: "/about/?lang=en" }, { n: Contact, u: "#hi" }]
+  other: { n: 中文, u: "/", label: 切换到中文, lang: zh-CN }
+  find: Find
+  find_hint: Projects, posts, channels
+  find_none: Nothing matches. Try a shorter word?
+  find_posts: Posts
+  h1: [I figure it out first., Then I walk you through step one.]
+  sub: I'm Pixel Li. I make videos by day. After work I teach ukulele, write songs and build software.
+  sub2: Every note on this staff is something I finished.
+  play: Play it
+  stop: Stop
+  sound_on: Turn sound on
+  sound_off: Turn sound off
+  newest: Newest
+  open: Open
+  next_short: Next
+  next_label: The empty note at the end of the staff
+  end_title: One note is missing
+  end_line: Tap the empty circle at the end and finish it.
+  done_title: There. That resolves it.
+  done_line: Want to make the next thing together?
+  done_go: Say hello
+  lead: >-
+    I started filming ukulele videos in 2015. There are <a href="https://space.bilibili.com/35566393">more than 270</a> now, played over <b>4 million times</b> on Bilibili, with <b>nearly 100,000 followers</b>. I've kept a blog since 2016: POSTS posts in Chinese, <a href="/en/blog/">ENPOSTS in English</a>. In November 2026 alone I shipped <a href="https://poly.uulili.com/en/">Poly</a>, <a href="https://gezi.uulili.com/">Gezi Tabs</a> and <a href="#genlian">Lili Practice</a>.
+  groups:
+    - { key: 学, id: learn, mark: Learn, title: Learn, desc: "Made for complete beginners. Getting stuck is normal. Slow down and go again." }
+    - { key: 用, id: use, mark: Use, title: Use, desc: "Built for myself and my family first, then released because it held up." }
+    - { key: 看, id: read, mark: Read, title: Read, desc: "I write down how things got built, including the parts that broke." }
+    - { key: 听, id: listen, mark: Listen, title: Listen, desc: "One is for my daughter, one was taped at home, one has a video I made with AI." }
+  watch: Hear me in English
+  qr_note: Scan with WeChat, or search 李李跟练
+  copy: Copy
+  copied: Copied
+  quotes_from: Bilibili viewer,
+  quotes:
+    - { t: "Even a clueless beginner like me got it! I still can't really play, but I'm going to practise!", d: "2020-01-05", u: "https://www.bilibili.com/video/BV184411Y72K/" }
+    - { t: "One week of playing along, and the common chord changes finally stopped tripping me up.", d: "2024-02-27", u: "https://www.bilibili.com/video/BV19J4m1W73P/" }
+    - { t: "I learned the ukulele from zero by following your videos.", d: "2026-07-25", u: "https://www.bilibili.com/video/BV1fh3G6fEwc/" }
+  quotes_tr: Translated from Chinese
+  hi:
+    title: Write the next note with me?
+    body: If you have a video to make, work you'd like AI to help with, or a small tool you keep meaning to build, send me an email. Tell me what you want to do and where you're stuck.
+    how: [I find out where you're stuck before I build anything., Whatever I do once gets written down so the next person can follow it., "If it can be a tool, I make it a tool."]
+    how_title: How I work
+    mail: Email me
+    subject: From uulili.com
+    learn: Ukulele question? Leave a comment under any video on <a href="https://space.bilibili.com/35566393">Bilibili</a>. I've written more than 3,700 comments there so far.
+  all: Everything, in one place
+  search_names: On Douyin, Xiaohongshu and WeChat Channels, search 优客李李
+  slogan: A little sunshine for your day.
+  mine: Only visible on this device
+  mine_add: Add a private shortcut
+  mine_name: Name
+  mine_url: URL, starting with https://
+  mine_save: Save
+  mine_tip: Stored in this browser only. Don't save links that contain passwords.
+  mine_del: Delete
+  mine_ask: Save these {n} shortcuts on this device?
+  mine_yes: Save
+  mine_no: Not now
+  close: Close
+  skip: Skip to the work
+
+mail: support@uulili.com
+
+links:
+  - key: 学
+    items:
+      - { n: B 站「优客李李」, en: Bilibili, u: "https://space.bilibili.com/35566393" }
+      - { n: YouTube, en: YouTube, u: "https://www.youtube.com/c/%E4%BC%98%E5%AE%A2%E6%9D%8E%E6%9D%8E" }
+      - { n: 格子谱, en: Gezi Tabs, u: "https://gezi.uulili.com/" }
+      - { n: 有谱么上的曲谱, en: Tabs on Yopu, u: "https://yopu.co/user#code=gXgzry61" }
+      - { n: 面包多上的曲谱, en: Sheet music shop, u: "https://mbd.pub/o/uulili/work" }
+      - { n: 公众号「优客李李」, c: 优客李李 }
+  - key: 用
+    items:
+      - { n: 译哥 Poly, en: Poly, u: "https://poly.uulili.com/", ue: "https://poly.uulili.com/en/" }
+      - { n: GitHub, en: GitHub, u: "https://github.com/shisaq" }
+      - { n: 打字学院, en: Typing Academy, u: "https://dazi.uulili.com/" }
+      - { n: 文字转语音, en: Text to speech, u: "https://tts.uulili.com/" }
+      - { n: Poly 的 YouTube, en: Poly on YouTube, u: "https://www.youtube.com/@Poly-AI-Video-Translator" }
+  - key: 看
+    items:
+      - { n: 博客, en: Blog, u: "/blog/", ue: "/en/blog/" }
+      - { n: 文章分类, u: "/archive/" }
+      - { n: RSS, en: RSS, u: "/feed.xml", ue: "/en/feed.xml" }
+      - { n: 知乎, en: Zhihu, u: "https://www.zhihu.com/people/shisaq" }
+      - { n: dev.to, en: dev.to, u: "https://dev.to/shisaq" }
+      - { n: Medium, en: Medium, u: "https://medium.com/@shisaq" }
+      - { n: 公众号「像素李的AI笔记」, c: 像素李的AI笔记 }
+  - key: 听
+    items:
+      - { n: 网易云音乐, en: NetEase Music, u: "https://music.163.com/#/artist?id=32501497" }
+      - { n: 请我喝杯咖啡, en: Buy me a coffee, u: "https://buymeacoffee.com/uulilimusic" }
+      - { n: B 站充电, u: "https://www.bilibili.com/h5/upower/index?mid=35566393" }

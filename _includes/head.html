@@ -20,11 +20,11 @@
     <link rel="alternate" hreflang="{% if page.lang == 'en' %}en{% else %}zh-CN{% endif %}" href="{{ page.url | prepend: site.baseurl | prepend: site.url }}">
     <link rel="alternate" hreflang="{% if page.lang == 'en' %}zh-CN{% else %}en{% endif %}" href="{{ lang_pair.url | prepend: site.baseurl | prepend: site.url }}">
     {% endif %}
-    {% if page.url == '/' or page.url == '/en/' %}
-    <!-- 中英文首页互为对应 -->
-    <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/">
-    <link rel="alternate" hreflang="en" href="{{ site.url }}/en/">
-    <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+    {% if page.url == '/blog/' or page.url == '/en/blog/' %}
+    <!-- 中英文文章列表互为对应（首页在 _layouts/home.html） -->
+    <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/blog/">
+    <link rel="alternate" hreflang="en" href="{{ site.url }}/en/blog/">
+    <link rel="alternate" hreflang="x-default" href="{{ site.url }}/blog/">
     {% endif %}
     {% if page.lang == 'en' %}
     <link rel="alternate" type="application/rss+xml" title="{{ site.en-author }}" href="{{ "/en/feed.xml" | prepend: site.baseurl | prepend: site.url }}">

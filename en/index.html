@@ -1,34 +1,7 @@
 ---
-layout: page
-title: "Pixel Li"
-hide-in-nav: true
-description: "Notes from a home lab in China: local AI on a Mac mini, small automations, and the tinkering in between."
+layout: home
 lang: en
+seo_title: "Pixel Li makes ukulele lessons, songs and software"
+description: "Work by Pixel Li (Haiquan Li), a video maker in China. Ukulele lessons, original songs, and software such as Poly, Gezi Tabs and homelab-desk."
+share_img: /img/share-home-en.jpg
 ---
-
-{% assign en_posts = site.en | sort: "date" | reverse %}
-{% for post in en_posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">
-            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
-        <div class="post-content-preview">
-            {{ post.content | strip_html | truncate:300 }}
-        </div>
-    </a>
-    <p class="post-meta">
-        By {{ site.en-author }} · {{ post.date | date: "%B %-d, %Y" }}
-    </p>
-</div>
-<hr>
-{% endfor %}
-
-<p class="post-meta">
-    <a href="{{ "/en/feed.xml" | prepend: site.baseurl }}">RSS</a>
-</p>

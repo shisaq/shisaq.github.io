@@ -21,5 +21,8 @@ permalink: /404.html
 </header>
 
 <script>
+	// 首页换成作品以后，旧的翻页地址 /page2/ 搬到了 /blog/page2/
+	var old = /^\/page(\d+)\/?$/.exec(location.pathname);
+	if (old) location.replace('/blog/page' + old[1] + '/');
 	document.body.classList.add('page-fullscreen');
 </script>

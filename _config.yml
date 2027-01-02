@@ -28,6 +28,7 @@ twitter_username:   shisaq
 highlighter: rouge
 permalink: pretty
 paginate: 10
+paginate_path: "/blog/page:num/"   # 首页是作品，文章列表在 /blog/
 exclude: ["less","node_modules","Gruntfile.js","package.json","README.md","README.zh.md","projects","scripts"]
 anchorjs: true                          # if you want to customize anchor. check out line:181 of `post.html`
 # If you have timezone issue (e.g. #68) in China, uncomment to use this:
@@ -129,11 +130,5 @@ friends: [
     {
         title: "Hux Blog",
         href: "http://huangxuan.me"
-    },{
-        title: "Foo",
-        href: "#"
-    },{
-        title: "Bar",
-        href: "#"
     }
 ]

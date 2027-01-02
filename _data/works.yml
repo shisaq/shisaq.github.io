@@ -1,0 +1,320 @@
+# 作品清单。中文首页、英文首页、llms.txt 都从这里生成，不用改别的文件。
+#
+# 加一件新作品：复制下面任意一段，放在最上面，改掉里面的字，推送就上线。
+# 想连图一起自动弄好，用这条命令（截图、转格式、写进本文件）：
+#   uv run scripts/work.py add --string 用 --name 名字 --line 一句话 --url https://…
+#
+# 必填
+#   name     名字
+#   string   哪根弦：学 / 用 / 看 / 听
+#   date     上线那天。首屏的谱子按它排，新的自动接在最后，音高也会自动配好。
+#            谱子只放 15 件，满了以后早的会自动让出位置（第一件和写了 big 的不让），下面的分组里还在
+#   line     一句话说清楚它能干什么
+#   url      点了去哪
+# 选填
+#   short    谱子下面的小字，最多 3 个汉字或 6 个字母，太长在手机上会被截断；名字本来就短可以不写
+#   img      图，放在 img/works/；不写就排成一行小字
+#   thumb    首屏小图，不写就用 img
+#   big      写 true 就是这一组里最大的那张卡，一组一件
+#   tag      小字标签，比如「微信小程序」「开源」
+#   fact     一句能查证的事实，比如播放量
+#   song     写 false 就不进首屏的谱子
+#   name_en / short_en / line_en / url_en / tag_en / fact_en
+#            英文版。没写 line_en 的作品不会出现在英文首页
+#   video / qr / log   视频、二维码、时间线，照着译哥 Poly 和李李跟练写
+
+# ── 学：跟着学 ─────────────────────────────────────────
+
+- name: 尤克里里零基础入门
+  name_en: Ukulele from zero
+  short: 入门课
+  short_en: Course
+  string: 学
+  date: 2018-12-14
+  big: true
+  img: course.webp
+  line: 从认识琴、调弦、识谱开始，到弹唱第一首《童年》。
+  line_en: Tuning, reading tabs, then your first whole song. In Chinese, but hands need no subtitles.
+  fact: 在 B 站播放了近 200 万次
+  fact_en: Nearly 2 million plays on Bilibili
+  url: https://www.bilibili.com/video/BV1et411B7Nq/
+
+- name: 李李跟练
+  name_en: Lili Practice
+  short: 跟练
+  short_en: Lili
+  string: 学
+  date: 2026-11-26
+  img: genlian.webp
+  thumb: genlian-thumb.webp
+  qr: genlian-qr.webp
+  tag: 微信小程序
+  tag_en: WeChat mini-program
+  line: 选好和弦和速度，跟着真鼓练 10 分钟。不打分，只夸你动手。
+  line_en: Pick chords and a tempo, then practise for ten minutes with real drums. No scores, just encouragement.
+  url: "#genlian"
+
+- name: 格子谱
+  name_en: Gezi Tabs
+  short_en: Gezi
+  string: 学
+  date: 2026-11-25
+  img: gezi.webp
+  line: 格子亮到哪，你就弹到哪。尤克里里和吉他都能用。
+  line_en: Song sheets that light up beat by beat, for ukulele and guitar. Play wherever the light is.
+  url: https://gezi.uulili.com/
+
+- name: 每天 10 分钟，尤克里里
+  name_en: Ten minutes a day, ukulele
+  short: 十分钟
+  short_en: 10 min
+  string: 学
+  date: 2020-08-30
+  thumb: ten-uke.webp
+  line: 跟着节拍器换和弦，一条视频就是一次练习。
+  line_en: Chord changes with a metronome, one short video at a time.
+  fact: 80 多万次播放
+  fact_en: 800k+ plays
+  url: https://www.bilibili.com/video/BV1wi4y1u7oi/
+
+- name: 每天 10 分钟，吉他
+  name_en: Ten minutes a day, guitar
+  short: 吉他
+  short_en: Guitar
+  string: 学
+  date: 2024-03-22
+  thumb: ten-guitar.webp
+  line: 同一个办法，换成吉他。最多人跟的是卡农那一组。
+  line_en: The same idea on guitar. The Canon progression is the one people come back to.
+  fact: 30 多万次播放
+  fact_en: 300k+ plays
+  url: https://www.bilibili.com/video/BV19J4m1H7UX/
+
+# ── 用：拿去用 ─────────────────────────────────────────
+
+- name: 译哥 Poly
+  name_en: Poly
+  short: 译哥
+  string: 用
+  date: 2026-11-16
+  big: true
+  img: poly.webp
+  video: https://poly.uulili.com/video/hero2.mp4
+  tag: Mac 应用
+  tag_en: Mac app
+  line: 把视频配成另一种语言，听着还是你的声音。
+  line_en: Dubs your video into another language, and it still sounds like you.
+  url: https://poly.uulili.com/
+  url_en: https://poly.uulili.com/en/
+  log_title: 从第一行代码到开卖，6 天
+  log_title_en: From first commit to on sale, six days
+  log:
+    - { d: "11-10", t: "晚上 11 点 24 分，第一次提交代码", en: "First commit, 11:24 pm" }
+    - { d: "11-12", t: "产品官网上线", en: "Product site goes live" }
+    - { d: "11-14", t: "付款后自动发激活码也写好了", en: "Automatic licence keys after payment, done" }
+    - { d: "11-16", t: "正式发布，可以买了", en: "Public release, open for sale" }
+    - { d: "12-18", t: "GitHub 上发到第 10 版", en: "Tenth release on GitHub" }
+
+- name: homelab-desk
+  short: 服务器
+  short_en: Server
+  string: 用
+  date: 2026-10-21
+  img: homelab-desk.webp
+  tag: 开源
+  tag_en: Open source
+  line: 跟 AI 说一句话，把 Mac mini 搭成家庭服务器。
+  line_en: Tell your AI agent what you want, and it turns a Mac mini into a home server.
+  url: https://github.com/shisaq/homelab-desk
+
+- name: 霍格沃茨打字学院
+  name_en: Hogwarts Typing Academy
+  short: 打字
+  short_en: Typing
+  string: 用
+  date: 2026-06-10
+  img: dazi.webp
+  tag: 网页游戏
+  tag_en: Browser game
+  line: 做给女儿的打字小游戏，边闯关边把键盘记熟。
+  line_en: A typing game I made for my daughter. You learn the keyboard one spell at a time.
+  url: https://dazi.uulili.com/
+
+- name: 文字转语音
+  name_en: Text to speech
+  string: 用
+  date: 2026-03-31
+  song: false
+  line: 贴一段字，选个声音，生成一段语音。
+  line_en: Paste text, pick a voice, get audio.
+  url: https://tts.uulili.com/
+
+- name: creator-skills
+  string: 用
+  date: 2026-11-17
+  song: false
+  line: 给内容创作者的 Claude Code 技能：会议切片、字幕、短视频稿。
+  line_en: Claude Code skills for creators. Meeting clips, subtitles, short-video scripts.
+  fact: 开源
+  fact_en: Open source
+  url: https://github.com/shisaq/creator-skills
+
+- name: Qwen3-TTS Console
+  string: 用
+  date: 2026-10-21
+  song: false
+  line: 在自己的 Mac 上克隆自己的声音，不用上传。
+  line_en: Clone your own voice on your own Mac, nothing uploaded.
+  fact: 开源
+  fact_en: Open source
+  url: https://github.com/shisaq/qwen3-tts-console
+
+- name: H3 Studio
+  string: 用
+  date: 2026-10-09
+  song: false
+  line: 在 Mac 上跑视频生成模型，网页里排队等成片。
+  line_en: A web queue for generating video on Apple silicon.
+  fact: 开源
+  fact_en: Open source
+  url: https://github.com/shisaq/h3-studio
+
+- name: Amphetamine 工作流
+  name_en: Amphetamine workflow
+  short: Alfred
+  short_en: Alfred
+  string: 用
+  date: 2018-09-28
+  line: 在 Alfred 里敲几个字，让 Mac 先别睡。
+  line_en: A few keystrokes in Alfred to keep your Mac awake.
+  fact: 开源
+  fact_en: Open source
+  url: https://github.com/shisaq/amphetamine_alfred_workflow
+
+# ── 看：慢慢看（最新文章是自动列的，不用写在这里） ───────────
+
+- name: 像素李的 AI 笔记
+  name_en: Pixel Li's AI notes
+  short: 像素李
+  short_en: Notes
+  string: 看
+  date: 2026-10-09
+  tag: 公众号
+  tag_en: WeChat
+  line: 在自己的 Mac mini 上实测本地大模型，数字都是跑出来的。
+  line_en: Local models measured on my own Mac mini. Speed, memory, power, cost.
+  url: /archive/?tag=本地实测
+  url_en: /en/blog/
+
+- name: 博客
+  name_en: The blog
+  short_en: Blog
+  string: 看
+  date: 2016-01-08
+  line: 从搭起第一个网站那天，写到现在。
+  line_en: Going since the day I got my first site running.
+  fact: 全部 POSTS 篇
+  fact_en: ENPOSTS in English
+  url: /blog/
+  url_en: /en/blog/
+
+# ── 听：听听看 ─────────────────────────────────────────
+
+- name: 出门玩儿去
+  name_en: Go Out and Play
+  string: 听
+  date: 2026-10-24
+  song: false
+  img: song-go-out.webp
+  line: 原创歌曲
+  line_en: Original song
+  url: https://www.bilibili.com/video/BV1HiHN6zEVS/
+
+- name: 什么也不用管
+  name_en: Nothing to Worry About
+  string: 听
+  date: 2026-10-11
+  song: false
+  img: song-nothing.webp
+  line: 原创歌曲，在家随手录的
+  line_en: Original song, recorded at home
+  url: https://www.bilibili.com/video/BV1GFpj6oEQo/
+
+- name: 天体
+  name_en: Celestial Bodies
+  short_en: Orbit
+  string: 听
+  date: 2026-04-10
+  img: song-tianti.webp
+  line: 原创歌曲
+  line_en: Original song
+  url: https://www.bilibili.com/video/BV1FzDsBhEFD/
+
+- name: 你就是你
+  name_en: You Are You
+  string: 听
+  date: 2026-02-28
+  song: false
+  img: song-you.webp
+  line: 原创歌曲，写给闺女
+  line_en: Original song, for my daughter
+  url: https://www.bilibili.com/video/BV1LLA8zvE6Z/
+
+- name: 药生活
+  name_en: Medicated
+  string: 听
+  date: 2025-04-13
+  song: false
+  img: song-yao.webp
+  line: 原创歌曲，MV 用 AI 做的
+  line_en: Original song with an AI-made video
+  url: https://www.bilibili.com/video/BV1CgdvYEE6F/
+
+- name: 看着你
+  name_en: Watching You
+  string: 听
+  date: 2024-12-07
+  song: false
+  img: song-watching.webp
+  line: 原创歌曲
+  line_en: Original song
+  url: https://www.bilibili.com/video/BV1WCqLYJEZ3/
+
+- name: 理想的模样
+  name_en: The Shape of a Dream
+  short: 理想
+  short_en: Dream
+  string: 听
+  date: 2022-11-07
+  img: song-ideal.webp
+  line: 原创歌曲
+  line_en: Original song
+  url: https://www.bilibili.com/video/BV1av4y1U7bq/
+
+- name: 时间
+  name_en: Time
+  string: 听
+  date: 2021-04-09
+  img: song-time.webp
+  line: 原创歌曲
+  line_en: Original song
+  url: https://www.bilibili.com/video/BV14b4y1X7NP/
+
+- name: 自由
+  name_en: Freedom
+  short_en: Free
+  string: 听
+  date: 2020-02-19
+  img: song-freedom.webp
+  line: 原创歌曲
+  line_en: Original song
+  url: https://www.bilibili.com/video/BV1D7411L77q/
+
+- name: U++U
+  string: 听
+  date: 2018-12-02
+  song: false
+  img: song-you-plus.webp
+  line: 原创歌曲，You+ 的家歌
+  line_en: Original song for the You+ community
+  url: https://www.bilibili.com/video/BV12t411X7kk/

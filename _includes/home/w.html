@@ -1,0 +1,4 @@
+{% comment %} 取出当前作品 w 在当前语言下的字段：wn 名字、wh 短名、wl 一句话、wu 网址、wt 标签、wf 事实、si 第几根弦 {% endcomment %}
+{% if en %}{% assign wn = w.name_en | default: w.name %}{% assign wh = w.short_en | default: wn %}{% assign wl = w.line_en %}{% assign wu = w.url_en | default: w.url %}{% assign wt = w.tag_en | default: w.tag %}{% assign wf = w.fact_en | default: w.fact %}{% else %}{% assign wn = w.name %}{% assign wh = w.short | default: wn %}{% assign wl = w.line %}{% assign wu = w.url %}{% assign wt = w.tag %}{% assign wf = w.fact %}{% endif %}
+{% case w.string %}{% when '学' %}{% assign si = 0 %}{% when '用' %}{% assign si = 1 %}{% when '看' %}{% assign si = 2 %}{% else %}{% assign si = 3 %}{% endcase %}
+{% assign wx = false %}{% if wu contains '://' %}{% assign wx = true %}{% endif %}

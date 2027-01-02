@@ -1,0 +1,35 @@
+{% comment %}
+  首屏那行谱子。按日期排，一件作品一个音：
+  - 第几根弦 = 哪一类（学 A 弦、用 E 弦、看 C 弦、听 G 弦）
+  - 第几品 = 下面的表，按「小节和弦 × 弦 × 第几拍」查，保证落在 C–Am–F–G7 的和弦音上，加作品不用懂乐理
+  - 一行 16 格，最后一格留给「下一个」。作品多于 15 件时，从早到晚让出位置；第一件和写了 big 的不让
+{% endcomment %}
+{% assign frets = "3 3 3 7 0 0 3 8 0 4 0 4 0 5 9 0 0 3 7 3 0 5 8 5 0 4 9 4 2 5 9 5 0 3 8 3 5 1 5 8 0 5 9 5 2 5 10 5 2 5 8 5 7 3 1 7 2 5 7 5 0 4 7 4" | split: " " %}
+{% assign chords = "C,Am,F,G7" | split: "," %}
+{% assign openm = "69,64,60,67" | split: "," %}
+{% assign notes = "" | split: "" %}{% assign all = "" | split: "" %}
+{% assign sorted = site.data.works | sort: "date" %}
+{% for w in sorted %}{% unless w.song == false %}{% if en and w.line_en == nil %}{% else %}{% assign all = all | push: w %}{% endif %}{% endunless %}{% endfor %}
+{% assign off = all.size | minus: 15 %}
+{% for w in all %}{% if off > 0 and forloop.first == false and w.big != true %}{% assign off = off | minus: 1 %}{% else %}{% assign notes = notes | push: w %}{% endif %}{% endfor %}
+{% assign used = notes.size | plus: 1 %}
+{% assign total = used | plus: 15 | divided_by: 16 | times: 16 %}
+{% assign need8 = used | plus: 7 | divided_by: 8 | times: 8 %}
+{% assign last = total | minus: 1 %}
+{% assign lasty = "" %}
+<ol class="tab">
+{% for i in (0..last) %}{% assign k = i | modulo: 4 %}{% assign b = i | divided_by: 4 | modulo: 4 %}
+<li class="slot{% if k == 0 %} m1{% endif %}{% if i >= need8 %} wide{% endif %}{% if i >= used %} rest{% endif %}" data-b="{{ b }}">
+{% if k == 0 %}<span class="ch"><svg viewBox="0 0 34 36" aria-hidden="true"><use href="#c{{ b }}"/></svg>{{ chords[b] }}</span>{% endif %}
+{% if i < notes.size %}{% assign w = notes[i] %}{% include home/w.html %}
+{% assign fi = b | times: 16 %}{% assign fs = si | times: 4 %}{% assign fi = fi | plus: fs | plus: k %}{% assign f = frets[fi] | plus: 0 %}{% assign m = openm[si] | plus: f %}
+{% assign y = w.date | date: "%Y" %}{% assign pic = w.thumb | default: w.img %}
+<a class="note" style="--s:{{ si }}" data-s="{{ si }}" data-m="{{ m }}" href="{{ wu }}"{% if wx %} target="_blank" rel="noopener"{% endif %} data-n="{{ wn | escape }}" data-l="{{ wl | escape }}" data-y="{{ y }}"{% if pic %} data-i="/img/works/{{ pic }}"{% endif %} aria-label="{{ y }} {{ wn | escape }}">{{ f }}</a>
+<span class="ly">{{ wh }}</span>{% if y != lasty %}<span class="yr">{{ y }}</span>{% assign lasty = y %}{% endif %}
+{% elsif i == notes.size %}{% comment %} 空着的下一个音：落在 1 弦 7 品（E5），正好把前面的 G7 解决到 C {% endcomment %}
+<a class="note next" style="--s:0" data-s="0" data-m="76" href="#hi" aria-label="{{ t.next_label }}">?</a>
+<span class="ly">{{ t.next_short }}</span>
+{% endif %}
+</li>
+{% endfor %}
+</ol>
